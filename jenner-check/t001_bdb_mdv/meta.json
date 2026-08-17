@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_bdb_mdv",
+  "source_file": "BDB_MDV.sas",
+  "source_blob_sha": "fc779035ffeb96fa3bf214b7bf7cf02ee31d888a",
+  "source_commit": "5e0f4b2628ca250166037796ca14ae1821902335",
+  "notes": "Self-contained %simmdv macro that scans HR from 1 down to 0.6 to find the Minimal Detective Value (max HR with posterior success probability > 0.95) under a Bayesian dynamic-borrowing model mixing an informative and a vague prior. No external data. Two adaptations for the sandbox: (1) the macro call's eventrate= keyword was corrected to eventnumber= to match the macro's declared parameter (the original call's keyword never bound, so eventnumber fell back silently to a missing value in real SAS too); (2) the scan step was coarsened from -0.001 to -0.003 so the crossing point is reached within the unlicensed 100-observation sandbox cap. Same algorithm, same priors, same output shape (MDV=0.79 vs the finer-grained result of the original step)."
+}

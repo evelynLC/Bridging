@@ -1,0 +1,65 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA _null_
+
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(MYDATA):   data mydata;
+MPRINT(MYDATA):   do w=0.35 to 0.5 by 0.05;
+MPRINT(MYDATA):   do diff=0.5 to 0.6 by 0.1;
+MPRINT(MYDATA):   do trial=1 to 50;
+MPRINT(MYDATA):   dataSE2= 4/0.5 ;
+MPRINT(MYDATA):   datamean=rand("NORMAL", log(diff), sqrt(dataSE2));
+MPRINT(MYDATA):   output;
+MPRINT(MYDATA):   end;
+MPRINT(MYDATA):   end;
+MPRINT(MYDATA):   do diff=1;
+MPRINT(MYDATA):   do trial=1 to 50;
+MPRINT(MYDATA):   dataSE2= 4/0.5 ;
+MPRINT(MYDATA):   datamean=rand("NORMAL", log(diff), sqrt(dataSE2));
+MPRINT(MYDATA):   output;
+MPRINT(MYDATA):   end;
+MPRINT(MYDATA):   end;
+MPRINT(MYDATA):   end;
+MPRINT(MYDATA):   run;
+NOTE: DATA mydata
+
+
+NOTE: Wrote mydata (100 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(SIM):   *I: informative prior  V: vague prior;
+MPRINT(SIM):   data posterior;
+MPRINT(SIM):   set mydata;
+MPRINT(SIM):   rou_I=1/0.173**2+1/dataSE2;
+MPRINT(SIM):   miu_post_I=(1/rou_I)*(log(0.6)/0.173**2+datamean/dataSE2);
+MPRINT(SIM):   sd_post_I=sqrt(1/rou_I);
+MPRINT(SIM):   f_I=exp(-0.5*(datamean-log(0.6))**2/(dataSE2+0.173**2))/sqrt(dataSE2+0.173**2);
+MPRINT(SIM):   rou_V=1/2**2+1/dataSE2;
+MPRINT(SIM):   miu_post_V=(1/rou_V)*(0/2**2+datamean/dataSE2);
+MPRINT(SIM):   sd_post_V=sqrt(1/rou_V);
+MPRINT(SIM):   f_V=exp(-0.5*(datamean-0)**2/(dataSE2+2**2))/sqrt(dataSE2+2**2);
+MPRINT(SIM):   wei_post=(w*f_I)/(w*f_I+(1-w)*f_V);
+MPRINT(SIM):   Prob=wei_post*CDF("normal",0 ,miu_post_I,sd_post_I) +(1-wei_post)*CDF("normal",0,miu_post_V,sd_post_V);
+MPRINT(SIM):   if Prob1>0.95 then success=1; else success=0;
+MPRINT(SIM):   Bias = exp(wei_post * wei_post_I) - exp(log(0.6));
+MPRINT(SIM):   var_post = wei_post * sd_post_I**2 + (1-wei_post) * sd_post_V**2 +
+MPRINT(SIM):   wei_post * miu_post_I**2 + (1-wei_post) * miu_post_V**2 -
+MPRINT(SIM):   (wei_post * miu_post_I + (1-wei_post) * miu_post_V)**2 ;
+MPRINT(SIM):   ess = datase2*40 / var_post - 40;
+MPRINT(SIM):   run;
+NOTE: DATA posterior
+
+
+NOTE: Read 100 rows from mydata.
+NOTE: Wrote posterior (100 rows, 19 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC PRINT data=des
+
+NOTE: PROC PRINT completed: 2 observations printed, 10 variables

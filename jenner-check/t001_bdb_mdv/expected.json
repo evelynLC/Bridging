@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-08-17T14:30:00Z",
+  "_captured_run_id": "r_ee5a54b91c3a4058860aa4ee6e561fef",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote postmdv (100 rows, 14 columns).",
+    "NOTE: Read 30 rows from postmdv.",
+    "NOTE: Wrote mdv (1 rows, 8 columns).",
+    "MDV=0.7899999999999998 , prior=log(0.5)"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
